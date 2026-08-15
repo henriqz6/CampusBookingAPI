@@ -1,0 +1,10 @@
+target/
+.mvn/apache-maven-*/
+.idea/
+.vscode/
+*.iml
+.env
+*.log
+.DS_Store
+reports/*.csv
+*.zip

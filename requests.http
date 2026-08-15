@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:8080
+@studentToken = cole-o-token-do-login
+@professorToken = cole-o-token-do-login
+@adminToken = cole-o-token-do-login
+
+### Login do aluno
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{"email":"aluno@campus.demo","password":"Campus123!"}
+
+### Disponibilidade por capacidade e projetor — ajuste para uma data futura
+GET {{baseUrl}}/api/v1/availability?startsAt=2026-09-14T10:00:00&endsAt=2026-09-14T11:30:00&capacity=20&resource=PROJECTOR
+Authorization: Bearer {{studentToken}}
+
+### Solicitar reserva
+POST {{baseUrl}}/api/v1/reservations
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{"roomId":1,"startsAt":"2026-09-14T10:00:00","endsAt":"2026-09-14T11:30:00","purpose":"Reunião do projeto integrador"}
+
+### Aprovar reserva
+POST {{baseUrl}}/api/v1/reservations/1/approve
+Authorization: Bearer {{professorToken}}
+Content-Type: application/json
+
+{"reason":"Atividade acadêmica confirmada"}
+
+### Histórico
+GET {{baseUrl}}/api/v1/reservations/1/history
+Authorization: Bearer {{studentToken}}
+
+### Relatório JSON
+GET {{baseUrl}}/api/v1/reports/utilization?start=2026-09-01&end=2026-09-30
+Authorization: Bearer {{professorToken}}
+
+### Relatório CSV
+GET {{baseUrl}}/api/v1/reports/utilization.csv?start=2026-09-01&end=2026-09-30
+Authorization: Bearer {{professorToken}}

@@ -1,0 +1,9 @@
+target
+.git
+.github
+.idea
+.vscode
+.env
+.mvn/apache-maven-*
+*.iml
+*.log
